@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Smart Price Display","softwareVersion":"1.0.0",
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Smart Price Display","softwareVersion":"1.1.0",
  "operatingSystem":"Windows 10, Windows 11","applicationCategory":"BusinessApplication",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"},
  "downloadUrl":"https://zyrvane.github.io/SmartPriceDisplay/download/SmartPriceDisplay_Setup.exe",
@@ -190,6 +190,8 @@ footer a:hover { color: var(--text); }
         <figure class="glass reveal"><img src="img/weight.webp" alt="Весовой товар" loading="lazy" width="1600" height="900"><figcaption><b>Весовой товар.</b> Цена за килограмм, вес и сумма.</figcaption></figure>
         <figure class="glass reveal"><img src="img/long-name.webp" alt="Длинное название" loading="lazy" width="1600" height="900"><figcaption><b>Длинные названия</b> переносятся аккуратно, а цена остаётся крупной.</figcaption></figure>
         <figure class="glass reveal"><img src="img/not-found.webp" alt="Товар не найден" loading="lazy" width="1600" height="900"><figcaption><b>Товар не найден</b> — понятное сообщение. Штрихкод попадает в список для администратора.</figcaption></figure>
+        <figure class="glass reveal"><img src="img/dark-product.webp" alt="Тёмная тема экрана" loading="lazy" width="1600" height="900"><figcaption><b>Тёмная тема.</b> «Тёмный нефрит» и «Графит» — стекло и фон приглушены, цена хорошо видна.</figcaption></figure>
+        <figure class="glass reveal"><img src="img/dark-admin.webp" alt="Тёмная панель настроек" loading="lazy" width="1600" height="900"><figcaption><b>Тёмная панель.</b> Светлая, тёмная или как у экрана.</figcaption></figure>
         <figure class="glass reveal"><img src="img/admin-dashboard.webp" alt="Сводка администратора" loading="lazy" width="1600" height="900"><figcaption><b>Сводка.</b> Работа терминала за день и штрихкоды, которых нет в базе.</figcaption></figure>
         <figure class="glass reveal"><img src="img/admin-server.webp" alt="Диагностика подключения" loading="lazy" width="1600" height="900"><figcaption><b>Диагностика.</b> Адрес, сеть, сервис, вход и данные проверяются по шагам.</figcaption></figure>
         <figure class="glass reveal"><img src="img/admin-display.webp" alt="Настройки экрана" loading="lazy" width="1600" height="900"><figcaption><b>Экран.</b> Темы, размеры, цвета и предпросмотр.</figcaption></figure>
@@ -200,7 +202,7 @@ footer a:hover { color: var(--text); }
 
   <section id="setup">
     <div class="wrap">
-      <div class="head reveal"><span class="kicker">Подключение</span><h2>Работает с вашей 1С</h2><p class="sub">Программа обращается к тому же HTTP-сервису, что и Android-приложение Price Checker. Новая база товаров не нужна.</p></div>
+      <div class="head reveal"><span class="kicker">Подключение</span><h2>Работает с вашей 1С</h2><p class="sub">Программа обращается к HTTP-сервису вашей базы 1С. Новая база товаров не нужна.</p></div>
       <ol class="steps">
         <li class="glass reveal"><b>Установите</b><span>Запустите установщик. При первом запуске сразу откроются настройки сервера.</span></li>
         <li class="glass reveal"><b>Подключите 1С</b><span>Введите адрес, имя базы, логин и пароль, затем отсканируйте любой товар в окне диагностики.</span></li>
@@ -213,10 +215,10 @@ footer a:hover { color: var(--text); }
 
   <section id="download">
     <div class="wrap">
-      <div class="head reveal"><span class="kicker">Загрузка</span><h2>Скачать Smart Price Display</h2><p class="sub">Версия 1.0.0 от 30 декабря 2026. Бесплатно, без регистрации и рекламы.</p></div>
+      <div class="head reveal"><span class="kicker">Загрузка</span><h2>Скачать Smart Price Display</h2><p class="sub">Версия 1.1.0 от 30 декабря 2026. Бесплатно, без регистрации и рекламы.</p></div>
       <div class="dl">
-        <div class="card glass reveal"><h3>Установщик</h3><p>Ярлыки, автозапуск по выбору и удаление через Windows. При обновлении настройки и реклама сохраняются.</p><code>SHA-256 c20acddd1eed5c6ccaa5d98f57eae267081ac9ba1d0c40710b51d2e1eadd9987</code><a class="btn main" href="download/SmartPriceDisplay_Setup.exe" download>SmartPriceDisplay_Setup.exe · 10 МБ</a></div>
-        <div class="card glass reveal"><h3>Портативная версия</h3><p>Без установки: распакуйте архив и запустите. Настройки хранятся в папке data рядом с программой.</p><code>SHA-256 1e55c791a51424c9b068b42a34e1cb6a7e0dc59833c3f528bfab7847337c81ad</code><a class="btn ghost" href="download/SmartPriceDisplay_Portable.zip" download>SmartPriceDisplay_Portable.zip · 12 МБ</a></div>
+        <div class="card glass reveal"><h3>Установщик</h3><p>Ярлыки, автозапуск по выбору и удаление через Windows. При обновлении настройки и реклама сохраняются.</p><code>SHA-256 e28fc2c7cf2ce427375661ee19c6ac799e692d55733f7f406cee2a68c98ca229</code><a class="btn main" href="download/SmartPriceDisplay_Setup.exe" download>SmartPriceDisplay_Setup.exe · 10 МБ</a></div>
+        <div class="card glass reveal"><h3>Портативная версия</h3><p>Без установки: распакуйте архив и запустите. Настройки хранятся в папке data рядом с программой.</p><code>SHA-256 b7c1a0a7a5bfca37d39e6fdbe2c3ab2eb55f7f0fe4d96d28a4edef7c96f8166c</code><a class="btn ghost" href="download/SmartPriceDisplay_Portable.zip" download>SmartPriceDisplay_Portable.zip · 12 МБ</a></div>
       </div>
       <div class="req glass reveal"><b>Требования:</b> Windows 10 или 11 (64-бит), сервер 1С с опубликованным HTTP-сервисом <code style="padding:2px 6px">api/prod</code>, сканер штрихкодов. Для озвучивания нужны голосовые пакеты Windows; узбекский голос — через бесплатный RHVoice.</div>
     </div>
@@ -225,7 +227,7 @@ footer a:hover { color: var(--text); }
   <section id="faq">
     <div class="wrap">
       <div class="head reveal"><span class="kicker">Вопросы</span><h2>Частые вопросы</h2></div>
-      <details class="glass" name="q"><summary>Какую цену увидит покупатель, если у товара много категорий?</summary><p>Ту, которую вы выбрали в разделе «Цены»: первую от сервера (как в Android-приложении), конкретную категорию или категорию магазина по номеру F-12. Если нужной цены нет, покупатель увидит «Уточните цену у продавца», а не чужую цену.</p></details>
+      <details class="glass" name="q"><summary>Какую цену увидит покупатель, если у товара много категорий?</summary><p>Ту, которую вы выбрали в разделе «Цены»: первую от сервера, конкретную категорию или категорию магазина по номеру F-12. Если нужной цены нет, покупатель увидит «Уточните цену у продавца», а не чужую цену.</p></details>
       <details class="glass" name="q"><summary>Нужен ли интернет?</summary><p>Нет, если сервер 1С в вашей локальной сети. Программа проверяет связь сама, а при обрыве может показать последнюю сохранённую цену с отметкой даты.</p></details>
       <details class="glass" name="q"><summary>Можно ли закрыть доступ покупателю к Windows?</summary><p>Программа блокирует Win, Alt+Tab, Alt+F4 и Ctrl+Esc, а выход защищён паролем. Ctrl+Alt+Del контролирует только Windows: для строгого режима киоска настройте Assigned Access, это описано в руководстве.</p></details>
       <details class="glass" name="q"><summary>Как узнать, каких товаров нет в базе?</summary><p>В разделе «Обзор» есть список штрихкодов, которые сканировали, но не нашли в 1С. Его можно выгрузить в CSV и открыть в Excel.</p></details>
