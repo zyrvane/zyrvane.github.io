@@ -2,7 +2,7 @@
 
 Адрес: https://zyrvane.github.io/
 
-Здесь собраны мои проекты: Aurel (музыкальный плеер для компьютера, телевизора, телефона и машины) и [PrintShare 2.0](https://zyrvane.github.io/PrintShare/) (общий доступ к принтеру по локальной сети, движок на Rust, эмулятор принтера PrintSim).
+Здесь собраны мои проекты: Aurel (музыкальный плеер для компьютера, телевизора, телефона и машины), [PrintShare 2.0](https://zyrvane.github.io/PrintShare/) (общий доступ к принтеру по локальной сети, движок на Rust, эмулятор принтера PrintSim) и [FrontPOS Lite 2.0](https://zyrvane.github.io/FrontPOS-Lite/) (касса для небольших магазинов, ядро на Rust).
 
 Сайт статический, без сборки, публикуется через GitHub Pages из ветки `main`.
 
