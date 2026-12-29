@@ -255,6 +255,7 @@
     &.s-aurel { background: linear-gradient(120deg, #2a2c32, #17181c 55%, #111114); --c: #aeb6c3; }
     &.s-print { background: linear-gradient(120deg, #072638, #0b1820 55%, #0e1116); --c: #32ade6; }
     &.s-front { background: linear-gradient(120deg, #0c1d3d, #0b1424 55%, #0e1116); --c: #5b86e5; }
+    &.s-price { background: linear-gradient(120deg, #06291e, #0b1b16 55%, #0e1116); --c: #1fc98a; }
     &.s-gh { background: linear-gradient(120deg, #231642, #140f22 55%, #101014); --c: var(--accent); }
     .glow { position: absolute; width: 60%; aspect-ratio: 1; left: -10%; top: -30%; border-radius: 50%; pointer-events: none;
       background: radial-gradient(circle, color-mix(in oklab, var(--c) 55%, transparent), transparent 65%); filter: blur(20px);
