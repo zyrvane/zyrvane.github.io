@@ -1,0 +1,30 @@
+# Убирает «Итоги 2026» с сайта 5 января 2027 года в 00:00 по Ташкенту.
+# Автор: zyrvane · Сделано с помощью Claude AI
+name: Убрать итоги 2026
+on:
+  schedule:
+    - cron: '0 19 4 1 *'   # 5 января 00:00 по Ташкенту
+    - cron: '23 1 5 1 *'   # запасной запуск в 06:23
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Удалить страницу и ссылки
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%s)" -lt "$(date -u -d '2027-01-04T19:00:00Z' +%s)" ]; then echo "Ещё рано"; exit 0; fi
+          if [ ! -d 2026 ]; then echo "Уже убрано"; exit 0; fi
+          git rm -rq 2026
+          sed -i '/href="\/2026\/"/d' index.html
+          sed -i '/zyrvane\.github\.io\/2026/,+1d' README.md
+          git config user.name "zyrvane"
+          git config user.email "73015629+zyrvane@users.noreply.github.com"
+          git commit -am "Итоги 2026 убраны с сайта"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
