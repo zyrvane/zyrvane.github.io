@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "date": "2027-01-01",
+  "notes": "Сервер и программа переписаны на Rust, новый дизайн «Графит», онлайн-обновления, код первого входа, установщики в 40 раз меньше.",
+  "client": {
+    "url": "https://zyrvane.github.io/TaskLink/download/TaskLink_Setup.exe",
+    "sha256": "3e9513e0bd98e88ee3c532bfd954628d774d71ef34e2e08dbb91877ef7b59af8",
+    "size": 2575451
+  },
+  "server": {
+    "url": "https://zyrvane.github.io/TaskLink/download/TaskLink_Server_Setup.exe",
+    "sha256": "9c86cecfcba833816b142f72e8df021e4b7d72b7779f9ef03796b37f1cdd727b",
+    "size": 4488501
+  }
+}

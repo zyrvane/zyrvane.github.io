@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0e">
+<title>TaskLink — постановка и контроль задач для отдела</title>
+<meta name="description" content="TaskLink для Windows: поручения, сроки, напоминания, проверка результата и монитор отдела в локальной сети. Сервер и программа на Rust, онлайн-обновления, бесплатно.">
+<meta name="author" content="zyrvane">
+<meta property="og:title" content="TaskLink — постановка и контроль задач">
+<meta property="og:description" content="Поручения, сроки и напоминания для отдела в локальной сети. Бесплатно, для Windows 10/11.">
+<meta property="og:url" content="https://zyrvane.github.io/TaskLink/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://zyrvane.github.io/TaskLink/img/tasks.webp">
+<link rel="canonical" href="https://zyrvane.github.io/TaskLink/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&amp;display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TaskLink","softwareVersion":"2.0.0",
+ "operatingSystem":"Windows 10, Windows 11","applicationCategory":"BusinessApplication",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"},
+ "downloadUrl":"https://zyrvane.github.io/TaskLink/download/TaskLink_Server_Setup.exe",
+ "author":{"@type":"Person","name":"zyrvane","url":"https://zyrvane.github.io/"}}
+</script>
+<style>
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e; --text: #eceef2; --muted: #9097a2; --line: rgba(255,255,255,.07);
+  --card: rgba(22,25,29,.78); --g: #c3cad5; --g2: #8f98a6; --mint: #dde2ea; --t: #c3cad5; --warn: #e08a2e; --on: #0f1215;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font: 16px/1.6 Montserrat, system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 90vh; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 50% at 25% 30%, rgba(195,202,213,.13), transparent 70%), radial-gradient(30% 40% at 80% 20%, rgba(143,152,166,.10), transparent 70%); filter: blur(20px); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px) saturate(1.4); background: rgba(11,12,14,.72); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand img { width: 30px; height: 30px; }
+.nav { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; color: var(--muted); }
+.nav a:hover { color: var(--text); }
+.top .btn { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 760px) { .nav { display: none; } .top .btn { margin-left: auto; } }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 600; transition: transform .2s var(--ease), background .2s, box-shadow .2s; }
+.btn svg { width: 18px; height: 18px; }
+.btn.main { background: linear-gradient(180deg, #eef1f5, #c3cad5 55%, #aab3c0); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 30px rgba(0,0,0,.45); }
+.btn.main:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 14px 36px rgba(0,0,0,.55); }
+.btn.ghost { background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.btn.ghost:hover { background: rgba(255,255,255,.1); }
+
+/* hero */
+.hero { padding: 80px 0 40px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--mint); background: rgba(195,202,213,.10); border: 1px solid rgba(195,202,213,.24); padding: 5px 12px; border-radius: 999px; }
+.tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+h1 { font-size: clamp(36px, 5.2vw, 62px); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0; font-weight: 700; }
+h1 span { background: linear-gradient(90deg, var(--mint), var(--g) 45%, var(--t)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 18px; color: var(--muted); max-width: 560px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+.small { font-size: 13.5px; color: var(--muted); }
+.shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03); background: #0f1013; }
+.hero .shot { transform: perspective(1400px) rotateY(-8deg) rotateX(3deg); transition: transform .8s var(--ease); }
+.hero .shot:hover { transform: none; }
+.beam { position: relative; height: 4px; width: 120px; margin-top: 26px; border-radius: 2px; background: rgba(195,202,213,.14); overflow: hidden; }
+.beam::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--mint), transparent); animation: scan 2.4s var(--ease) infinite; }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 48px; } .hero .shot { transform: none; } }
+
+section { padding: 70px 0; }
+.kicker { color: var(--g); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.015em; margin: 8px 0 14px; }
+.sub { color: var(--muted); max-width: 640px; }
+
+/* features */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.f { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: border-color .25s, transform .25s var(--ease); }
+.f:hover { border-color: rgba(195,202,213,.30); transform: translateY(-3px); }
+.f .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: rgba(195,202,213,.10); color: var(--mint); margin-bottom: 14px; }
+.f .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.f h3 { font-size: 17px; margin-bottom: 6px; }
+.f p { color: var(--muted); font-size: 14.5px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+/* screens */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 20px; }
+.tabs button { font: inherit; font-size: 14.5px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 8px 16px; border-radius: 10px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: #fff; background: rgba(195,202,213,.14); border-color: rgba(195,202,213,.36); }
+.screen { display: none; grid-template-columns: 1fr 300px; gap: 28px; align-items: center; }
+.screen.on { display: grid; animation: fade .5s var(--ease); }
+.screen p { color: var(--muted); }
+.screen h3 { font-size: 20px; margin-bottom: 8px; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 900px) { .screen { grid-template-columns: 1fr; } }
+
+/* how */
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 34px; }
+.step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px 22px 72px; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 22px; top: 22px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; color: var(--on); background: linear-gradient(180deg, #eef1f5, #aab3c0); }
+.step h3 { font-size: 16.5px; margin-bottom: 4px; }
+.step p { color: var(--muted); font-size: 14.5px; }
+
+/* 1c block */
+.sim { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; background: linear-gradient(120deg, rgba(195,202,213,.06), rgba(20,22,26,.7) 60%); border: 1px solid var(--line); border-radius: 22px; padding: 40px; }
+.sim ul { list-style: none; margin: 18px 0 24px; display: grid; gap: 8px; }
+.sim li { padding-left: 26px; position: relative; color: #d3d6e0; font-size: 15px; }
+.sim li::before { content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 12px; border-radius: 4px; background: var(--t); box-shadow: 0 0 10px rgba(195,202,213,.35); }
+.sim .kicker { color: var(--t); }
+@media (max-width: 900px) { .sim { grid-template-columns: 1fr; padding: 24px; } }
+
+/* download */
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 30px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.card .name { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+.card .name img, .card .name .sq { width: 40px; height: 40px; border-radius: 10px; }
+.card .name .sq { display: grid; place-items: center; background: #1c1f24; color: var(--t); font-size: 18px; }
+.card p { color: var(--muted); font-size: 14.5px; flex: 1; }
+.card .hash { font-size: 12px; word-break: break-all; color: #9aa0b3; }
+.card .btn { align-self: flex-start; margin-top: 6px; }
+.req { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.req span { font-size: 13.5px; color: #c7cad6; background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+
+/* faq */
+.faq { margin-top: 28px; display: grid; gap: 10px; max-width: 860px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
+summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--g); font-size: 22px; line-height: 1; transition: transform .25s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--muted); padding-bottom: 16px; font-size: 15px; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .92em; background: rgba(255,255,255,.07); padding: 1px 6px; border-radius: 5px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; }
+footer b { color: var(--text); }
+footer a:hover { color: var(--text); }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { animation: none !important; transition: none !important; } }
+
+.st-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.st-row span { font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+.s1 { color: #9cbbe3; background: rgba(126,166,216,.14); } .s2 { color: #eba45a; background: rgba(224,138,46,.14); } .s3 { color: #7cc4d6; background: rgba(95,180,201,.14); } .s4 { color: #5cc795; background: rgba(63,179,127,.14); }
+.cmp { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 15px; }
+.cmp th, .cmp td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.cmp th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.cmp td:last-child { color: var(--text); font-weight: 600; } .cmp td:nth-child(2) { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.svg" alt="" width="30" height="30">TaskLink</a>
+    <nav class="nav"><a href="#features">Возможности</a><a href="#screens">Интерфейс</a><a href="#how">Как начать</a><a href="#v2">Что нового</a><a href="#faq">Вопросы</a></nav>
+    <a class="btn main" href="#download">Скачать</a>
+  </div>
+</header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="tag"><i></i>Версия 2.0 · ядро на Rust</span>
+      <h1>Поручил — <span>и не забыл</span></h1>
+      <p class="lead">TaskLink — постановка и контроль задач для отдела: кому, что и к какому сроку. Напоминания всплывают сами, просроченное видно сразу, результат проверяет автор. Всё в локальной сети компании.</p>
+      <div class="cta">
+        <a class="btn main" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Скачать</a>
+        <a class="btn ghost" href="download/TaskLink-2.0.0-source.zip" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="m24 12-5.66 5.66-1.41-1.42L21.17 12l-4.24-4.24 1.41-1.42L24 12zM2.83 12l4.24 4.24-1.41 1.42L0 12l5.66-5.66 1.41 1.42L2.83 12zm6.96 9H7.66l6.55-18h2.13L9.79 21z"/></svg>Исходный код</a>
+      </div>
+      <p class="small">Бесплатно · Windows 10/11 x64 · программа 2,5 МБ, сервер 4,3 МБ · открытый код (MIT)</p>
+      <div class="st-row"><span class="s1">Новая</span><span class="s2">В работе</span><span class="s3">На проверке</span><span class="s4">Выполнена</span></div>
+    </div>
+    <div class="shot"><img src="img/tasks.webp" alt="Список задач TaskLink в графитовой теме" width="1640" height="1040" fetchpriority="high"></div>
+  </div>
+  <section id="features">
+    <div class="wrap">
+      <span class="kicker">Возможности</span>
+      <h2>Порядок в поручениях без лишних движений</h2>
+      <p class="sub">Руководитель видит, что делает отдел, сотрудник — что от него ждут и к какому сроку. Никаких таблиц и потерянных сообщений в мессенджерах.</p>
+      <div class="grid"><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 17 2 2 4-4"/></svg></div><h3>Поручения за минуту</h3><p>Кому, тема, срок, важность, наблюдатели. Сразу нескольким сотрудникам или группе — каждый получает свою задачу.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Напоминания как в 1С</h3><p>Окно «Напоминания» поверх всех программ: открыть, выполнить, отложить. Придут даже без связи с сервером.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Проверка результата</h3><p>Автор принимает работу или возвращает на доработку. История каждого шага и обсуждение в карточке.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Монитор отдела</h3><p>Просрочено, срок сегодня, выполнено в срок, загрузка исполнителей. Выгрузка в Excel одной кнопкой.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Защищено по-взрослому</h3><p>HTTPS с закреплённым сертификатом, шифрование данных на сервере, подписи строк, PIN и DPAPI на компьютере.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Обновляется сам</h3><p>Сервер берёт новую версию с GitHub и раздаёт по сети. Интернет у сотрудников не нужен.</p></div></div>
+    </div>
+  </section>
+  <section id="screens">
+    <div class="wrap">
+      <span class="kicker">Интерфейс</span>
+      <h2>Графит и стекло — спокойно, строго, читаемо</h2>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0">Задачи</button><button role="tab" aria-selected="false" data-tab="1">Карточка задачи</button><button role="tab" aria-selected="false" data-tab="2">Новая задача</button><button role="tab" aria-selected="false" data-tab="3">Монитор</button><button role="tab" aria-selected="false" data-tab="4">Сервер и копии</button><button role="tab" aria-selected="false" data-tab="5">Светлая тема</button></div>
+      <div class="screen on"><div class="shot"><img src="img/tasks.webp" alt="Задачи" width="1640" height="1040" loading="lazy"></div><div><h3>Задачи</h3><p>Все мои задачи, поручено мне и мной, сегодня, просроченные, важные. Красным — просрочено, зелёным — срок сегодня. Фильтры по статусу, сотруднику и филиалу.</p></div></div><div class="screen"><div class="shot"><img src="img/card.webp" alt="Карточка задачи" width="1640" height="1040" loading="lazy"></div><div><h3>Карточка задачи</h3><p>Статус, срок, исполнитель и проверка. Обсуждение как в мессенджере и полная история изменений. Печать карточки.</p></div></div><div class="screen"><div class="shot"><img src="img/new.webp" alt="Новая задача" width="1640" height="1040" loading="lazy"></div><div><h3>Новая задача</h3><p>Кому — сотрудникам или группе, поиск по фамилии, срок, напоминание, проверка результата и наблюдатели. Ctrl+Alt+N из любого окна.</p></div></div><div class="screen"><div class="shot"><img src="img/monitor.webp" alt="Монитор" width="1640" height="1040" loading="lazy"></div><div><h3>Монитор</h3><p>Показатели отдела за день, неделю или месяц, загрузка каждого исполнителя, выполнение по дням и последние события.</p></div></div><div class="screen"><div class="shot"><img src="img/server.webp" alt="Сервер и копии" width="1640" height="1040" loading="lazy"></div><div><h3>Сервер и копии</h3><p>Состояние сервера, обновления одной кнопкой, резервные копии каждую ночь и восстановление, политика версий программ.</p></div></div><div class="screen"><div class="shot"><img src="img/light.webp" alt="Светлая тема" width="1640" height="1040" loading="lazy"></div><div><h3>Светлая тема</h3><p>Тот же графит в светлых тонах — для ярких кабинетов. Тема, масштаб и язык меняются в настройках.</p></div></div>
+    </div>
+  </section>
+  <section id="rem">
+    <div class="wrap sim reveal">
+      <div>
+        <span class="kicker">Напоминания</span>
+        <h2>Не даст пропустить срок</h2>
+        <p class="sub">Окно «Напоминания» появляется у часов поверх всех программ — как в 1С. Оно помнит, куда вы его перетащили.</p>
+        <ul>
+          <li>К сроку, за нужное время или по расписанию — по дням недели</li>
+          <li>Открыть, выполнить, отложить на 5 минут, час или до завтра</li>
+          <li>Расписание на сутки хранится на компьютере — сработает и без связи</li>
+          <li>Просроченная задача сама напомнит исполнителю и автору</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/reminders.webp" alt="Окно «Напоминания» поверх списка задач" width="1640" height="1040" loading="lazy"></div>
+    </div>
+  </section>
+  <section id="how">
+    <div class="wrap">
+      <span class="kicker">Как начать</span>
+      <h2>Три шага до первой задачи</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Поставьте сервер</h3><p>Запустите <code>TaskLink_Server_Setup.exe</code> на компьютере в офисе. Служба, порт 8443 и сертификат настроятся сами.</p></div>
+        <div class="step reveal"><h3>Раздайте программу</h3><p>Из меню «Пуск» → TaskLink Server → «Установщик для сотрудников» положите <code>TaskLink_Setup.exe</code> и <code>server.ini</code> в общую папку.</p></div>
+        <div class="step reveal"><h3>Создайте администратора</h3><p>Введите в программе код первого входа со страницы «Состояние сервера» и добавьте сотрудников.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="v2">
+    <div class="wrap">
+      <span class="kicker">Что нового в 2.0</span>
+      <h2>Переписано на Rust и стало в 40 раз легче</h2>
+      <table class="cmp"><thead><tr><th></th><th>1.x</th><th>2.0</th></tr></thead><tbody>
+        <tr><td>Установщик программы</td><td>≈100 МБ (Electron)</td><td>2,5 МБ (Tauri 2)</td></tr>
+        <tr><td>Сервер</td><td>Node.js 87 МБ + WinSW + скрипты</td><td>Один файл на Rust, служба встроена</td></tr>
+        <tr><td>Обновления</td><td>Копировать файлы вручную</td><td>Сами, через GitHub и сервер</td></tr>
+        <tr><td>Первый администратор</td><td>Любой компьютер в сети</td><td>Только с кодом первого входа</td></tr>
+        <tr><td>Дизайн</td><td>По мотивам Apple</td><td>Собственный «Графит»</td></tr>
+      </tbody></table>
+      <p class="small" style="margin-top:14px">Данные 1.x открываются без переноса. Полный разбор — в AUDIT.md в исходном коде.</p>
+    </div>
+  </section>
+  <section id="download">
+    <div class="wrap">
+      <span class="kicker">Загрузка</span>
+      <h2>Скачать бесплатно</h2>
+      <p class="sub">Версия 2.0.0 от 1 января 2027. Без регистрации, рекламы и облака.</p>
+      <div class="dl">
+        <div class="card reveal"><div class="name"><img src="img/icon.svg" alt="">Сервер</div><p>Ставится один раз на компьютер в офисе. Внутри — установщик для сотрудников. Данные 1.x сохраняются.</p><p class="hash">SHA-256: 9c86cecfcba833816b142f72e8df021e4b7d72b7779f9ef03796b37f1cdd727b</p><a class="btn main" href="download/TaskLink_Server_Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Сервер · 4,3 МБ</a></div>
+        <div class="card reveal"><div class="name"><img src="img/icon.svg" alt="">Программа сотрудника</div><p>Установка в профиль без прав администратора. Положите рядом <code>server.ini</code> — подключится сама.</p><p class="hash">SHA-256: 3e9513e0bd98e88ee3c532bfd954628d774d71ef34e2e08dbb91877ef7b59af8</p><a class="btn main" href="download/TaskLink_Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Программа · 2,5 МБ</a></div>
+        <div class="card reveal"><div class="name"><span class="sq">&lt;/&gt;</span>Исходный код</div><p>Rust (axum, Tauri 2), React, NSIS. Сборка двумя командами, workflow для GitHub Actions и кросс-сборка из Linux.</p><a class="btn ghost" href="download/TaskLink-2.0.0-source.zip" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="m24 12-5.66 5.66-1.41-1.42L21.17 12l-4.24-4.24 1.41-1.42L24 12zM2.83 12l4.24 4.24-1.41 1.42L0 12l5.66-5.66 1.41 1.42L2.83 12zm6.96 9H7.66l6.55-18h2.13L9.79 21z"/></svg>Исходный код</a></div>
+      </div>
+      <div class="req"><span>Windows 10 / 11, 64 бита</span><span>WebView2 (есть в Windows 11, ставится сам)</span><span>Локальная сеть или VPN</span><span>Русский · Oʻzbekcha · English</span></div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <span class="kicker">Вопросы</span>
+      <h2>Частые вопросы</h2>
+      <div class="faq"><details name="faq"><summary>Нужен ли интернет?</summary><p>Нет. TaskLink работает в локальной сети компании или через VPN между филиалами. Интернет нужен только серверу — чтобы раз в 12 часов проверить обновления, и то по желанию.</p></details><details name="faq"><summary>Где хранятся данные?</summary><p>На вашем сервере, в папке <code>C:\ProgramData\TaskLink</code>. Поля задач и комментарии зашифрованы, каждая строка подписана. Каждую ночь создаётся резервная копия; можно указать вторую папку, например сетевой диск.</p></details><details name="faq"><summary>Что такое код первого входа?</summary><p>Шесть цифр на странице «Состояние сервера» (меню «Пуск» → TaskLink Server). Без него нельзя создать первого администратора — так никто в сети не займёт место администратора раньше вас.</p></details><details name="faq"><summary>Как перейти с версии 1.x?</summary><p>Установите сервер 2.0 поверх старого и программу поверх старой. Задачи, сотрудники, адрес сервера, тема и язык сохранятся. Один раз войдите по паролю и задайте PIN заново.</p></details><details name="faq"><summary>Как обновлять программы сотрудников?</summary><p>Никак — они обновятся сами. Сервер скачивает новую версию, проверяет контрольную сумму и раздаёт её по сети. Минимальную версию и режим (рекомендуемое или обязательное) задаёт администратор.</p></details><details name="faq"><summary>Windows предупреждает о неизвестном издателе</summary><p>Установщики не подписаны платным сертификатом. Нажмите «Подробнее» → «Выполнить в любом случае». Контрольные суммы файлов указаны ниже, исходный код открыт.</p></details></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><b>TaskLink</b> · автор <b>zyrvane</b> · Сделано с помощью Claude AI</div>
+    <div><a href="https://zyrvane.github.io/">Все проекты</a> · <a href="download/TaskLink-2.0.0-source.zip" download>Исходный код</a> · лицензия MIT</div>
+  </div>
+</footer>
+<script>
+  const tabs = document.querySelectorAll('[data-tab]');
+  const screens = document.querySelectorAll('.screen');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', x === t));
+    screens.forEach((s, i) => s.classList.toggle('on', i === +t.dataset.tab));
+  }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
