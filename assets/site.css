@@ -259,6 +259,7 @@
     &.s-price { background: linear-gradient(120deg, #06291e, #0b1b16 55%, #0e1116); --c: #1fc98a; }
     &.s-strata { background: linear-gradient(120deg, #2b2e34, #17191d 55%, #0f1013); --c: #9aa1ad; }
     &.s-ping { background: linear-gradient(120deg, #13272a, #141320 55%, #0f1015); --c: #5eead4; }
+    &.s-eq { background: linear-gradient(120deg, #2a2618, #17171a 55%, #0e0f11); --c: #f2b84b; }
     &.s-task { background: linear-gradient(120deg, #25282e, #15171a 55%, #0e0f11); --c: #c3cad5; }
     &.s-gh { background: linear-gradient(120deg, #231642, #140f22 55%, #101014); --c: var(--accent); }
     .glow { position: absolute; width: 60%; aspect-ratio: 1; left: -10%; top: -30%; border-radius: 50%; pointer-events: none;

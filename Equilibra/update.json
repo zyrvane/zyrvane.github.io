@@ -1,0 +1,15 @@
+{
+  "version": "3.0.0",
+  "date": "2027-01-02",
+  "notes": "Программа переписана на Rust, графитовый дизайн, пульт по порядку 1→2→3, исправлены алгоритмы, которые ухудшали звук, онлайн-обновления.",
+  "setup": {
+    "url": "https://zyrvane.github.io/Equilibra/download/Equilibra_Setup.exe",
+    "sha256": "51637a505353c184a28456b50922f6756f42ab200c806a8841c16f5cc858de39",
+    "size": 4800542
+  },
+  "portable": {
+    "url": "https://zyrvane.github.io/Equilibra/download/Equilibra_Portable.zip",
+    "sha256": "2e2ef000de0529dcdfed5834338e2394af053d559185bbb95020b39c377f05c7",
+    "size": 6725091
+  }
+}

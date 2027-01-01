@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0e">
+<title>Equilibra — умное выравнивание громкости звука на ПК</title>
+<meta name="description" content="Equilibra для Windows: автоматическое выравнивание громкости микрофона, звука Windows и музыки, шумоподавление RNNoise, лимитер, виртуальный кабель для OBS и Zoom. Движок на Rust, бесплатно.">
+<meta name="author" content="zyrvane">
+<meta property="og:title" content="Equilibra — умное выравнивание громкости">
+<meta property="og:description" content="Микрофон, звук Windows и музыка — ровно по громкости в колонках, наушниках, OBS и Zoom. Бесплатно, Windows 10/11.">
+<meta property="og:url" content="https://zyrvane.github.io/Equilibra/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://zyrvane.github.io/Equilibra/img/console.webp">
+<link rel="canonical" href="https://zyrvane.github.io/Equilibra/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&amp;display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Equilibra","softwareVersion":"3.0.0",
+ "operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"},
+ "downloadUrl":"https://zyrvane.github.io/Equilibra/download/Equilibra_Setup.exe",
+ "author":{"@type":"Person","name":"zyrvane","url":"https://zyrvane.github.io/"}}
+</script>
+<style>
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e; --text: #eceef2; --muted: #9097a2; --line: rgba(255,255,255,.07);
+  --card: rgba(22,25,29,.78); --g: #c3cad5; --g2: #8f98a6; --mint: #dde2ea; --t: #c3cad5; --warn: #e08a2e; --on: #0f1215;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font: 16px/1.6 Montserrat, system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 90vh; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 50% at 25% 30%, rgba(195,202,213,.13), transparent 70%), radial-gradient(30% 40% at 80% 20%, rgba(143,152,166,.10), transparent 70%); filter: blur(20px); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px) saturate(1.4); background: rgba(11,12,14,.72); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand img { width: 30px; height: 30px; }
+.nav { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; color: var(--muted); }
+.nav a:hover { color: var(--text); }
+.top .btn { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 760px) { .nav { display: none; } .top .btn { margin-left: auto; } }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 600; transition: transform .2s var(--ease), background .2s, box-shadow .2s; }
+.btn svg { width: 18px; height: 18px; }
+.btn.main { background: linear-gradient(180deg, #eef1f5, #c3cad5 55%, #aab3c0); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 30px rgba(0,0,0,.45); }
+.btn.main:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 14px 36px rgba(0,0,0,.55); }
+.btn.ghost { background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.btn.ghost:hover { background: rgba(255,255,255,.1); }
+
+/* hero */
+.hero { padding: 80px 0 40px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--mint); background: rgba(195,202,213,.10); border: 1px solid rgba(195,202,213,.24); padding: 5px 12px; border-radius: 999px; }
+.tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+h1 { font-size: clamp(36px, 5.2vw, 62px); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0; font-weight: 700; }
+h1 span { background: linear-gradient(90deg, var(--mint), var(--g) 45%, var(--t)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 18px; color: var(--muted); max-width: 560px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+.small { font-size: 13.5px; color: var(--muted); }
+.shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03); background: #0f1013; }
+.hero .shot { transform: perspective(1400px) rotateY(-8deg) rotateX(3deg); transition: transform .8s var(--ease); }
+.hero .shot:hover { transform: none; }
+.beam { position: relative; height: 4px; width: 120px; margin-top: 26px; border-radius: 2px; background: rgba(195,202,213,.14); overflow: hidden; }
+.beam::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--mint), transparent); animation: scan 2.4s var(--ease) infinite; }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 48px; } .hero .shot { transform: none; } }
+
+section { padding: 70px 0; }
+.kicker { color: var(--g); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.015em; margin: 8px 0 14px; }
+.sub { color: var(--muted); max-width: 640px; }
+
+/* features */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.f { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: border-color .25s, transform .25s var(--ease); }
+.f:hover { border-color: rgba(195,202,213,.30); transform: translateY(-3px); }
+.f .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: rgba(195,202,213,.10); color: var(--mint); margin-bottom: 14px; }
+.f .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.f h3 { font-size: 17px; margin-bottom: 6px; }
+.f p { color: var(--muted); font-size: 14.5px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+/* screens */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 20px; }
+.tabs button { font: inherit; font-size: 14.5px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 8px 16px; border-radius: 10px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: #fff; background: rgba(195,202,213,.14); border-color: rgba(195,202,213,.36); }
+.screen { display: none; grid-template-columns: 1fr 300px; gap: 28px; align-items: center; }
+.screen.on { display: grid; animation: fade .5s var(--ease); }
+.screen p { color: var(--muted); }
+.screen h3 { font-size: 20px; margin-bottom: 8px; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 900px) { .screen { grid-template-columns: 1fr; } }
+
+/* how */
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 34px; }
+.step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px 22px 72px; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 22px; top: 22px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; color: var(--on); background: linear-gradient(180deg, #eef1f5, #aab3c0); }
+.step h3 { font-size: 16.5px; margin-bottom: 4px; }
+.step p { color: var(--muted); font-size: 14.5px; }
+
+/* 1c block */
+.sim { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; background: linear-gradient(120deg, rgba(195,202,213,.06), rgba(20,22,26,.7) 60%); border: 1px solid var(--line); border-radius: 22px; padding: 40px; }
+.sim ul { list-style: none; margin: 18px 0 24px; display: grid; gap: 8px; }
+.sim li { padding-left: 26px; position: relative; color: #d3d6e0; font-size: 15px; }
+.sim li::before { content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 12px; border-radius: 4px; background: var(--t); box-shadow: 0 0 10px rgba(195,202,213,.35); }
+.sim .kicker { color: var(--t); }
+@media (max-width: 900px) { .sim { grid-template-columns: 1fr; padding: 24px; } }
+
+/* download */
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 30px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.card .name { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+.card .name img, .card .name .sq { width: 40px; height: 40px; border-radius: 10px; }
+.card .name .sq { display: grid; place-items: center; background: #1c1f24; color: var(--t); font-size: 18px; }
+.card p { color: var(--muted); font-size: 14.5px; flex: 1; }
+.card .hash { font-size: 12px; word-break: break-all; color: #9aa0b3; }
+.card .btn { align-self: flex-start; margin-top: 6px; }
+.req { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.req span { font-size: 13.5px; color: #c7cad6; background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+
+/* faq */
+.faq { margin-top: 28px; display: grid; gap: 10px; max-width: 860px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
+summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--g); font-size: 22px; line-height: 1; transition: transform .25s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--muted); padding-bottom: 16px; font-size: 15px; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .92em; background: rgba(255,255,255,.07); padding: 1px 6px; border-radius: 5px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; }
+footer b { color: var(--text); }
+footer a:hover { color: var(--text); }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { animation: none !important; transition: none !important; } }
+
+.st-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.st-row span { font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+.s1 { color: #9cbbe3; background: rgba(126,166,216,.14); } .s2 { color: #eba45a; background: rgba(224,138,46,.14); } .s3 { color: #7cc4d6; background: rgba(95,180,201,.14); } .s4 { color: #5cc795; background: rgba(63,179,127,.14); }
+.cmp { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 15px; }
+.cmp th, .cmp td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.cmp th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.cmp td:last-child { color: var(--text); font-weight: 600; } .cmp td:nth-child(2) { color: var(--muted); }
+.s1 { color: #9cbbe3; } .lv { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+.lv span { font-size:13px; font-weight:600; padding:4px 11px; border-radius:999px; }
+.l1 { color:#5cc795; background:rgba(63,179,127,.14);} .l2 { color:#e6c65a; background:rgba(230,198,90,.14);} .l3 { color:#eba45a; background:rgba(224,138,46,.14);} .l4 { color:#ef7b6b; background:rgba(230,100,80,.14);}
+.cmp td:nth-child(3) { color: #5cc795; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.svg" alt="" width="30" height="30">Equilibra</a>
+    <nav class="nav"><a href="#features">Возможности</a><a href="#screens">Интерфейс</a><a href="#how">Как начать</a><a href="#v3">Что нового</a><a href="#faq">Вопросы</a></nav>
+    <a class="btn main" href="#download">Скачать</a>
+  </div>
+</header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="tag"><i></i>Версия 3.0 · движок на Rust</span>
+      <h1>Звук ровный — <span>сам по себе</span></h1>
+      <p class="lead">Equilibra автоматически выравнивает громкость на компьютере: микрофон, звук Windows, музыку и файлы. Тихое подтягивает, громкое сдерживает, шум убирает — и отправляет в колонки, наушники, OBS или Zoom.</p>
+      <div class="cta">
+        <a class="btn main" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Скачать</a>
+        <a class="btn ghost" href="download/Equilibra-3.0.0-source.zip" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="m24 12-5.66 5.66-1.41-1.42L21.17 12l-4.24-4.24 1.41-1.42L24 12zM2.83 12l4.24 4.24-1.41 1.42L0 12l5.66-5.66 1.41 1.42L2.83 12zm6.96 9H7.66l6.55-18h2.13L9.79 21z"/></svg>Исходный код</a>
+      </div>
+      <p class="small">Бесплатно · Windows 10/11 x64 · установщик 4,6 МБ · открытый код (MIT)</p>
+      <div class="lv"><span class="l1">Норма</span><span class="l2">Громко</span><span class="l3">Сжатие</span><span class="l4">Перегруз</span></div>
+    </div>
+    <div class="shot"><img src="img/console.webp" alt="Пульт Equilibra в графитовой теме" width="1440" height="900" fetchpriority="high"></div>
+  </div>
+  <section id="features">
+    <div class="wrap">
+      <span class="kicker">Возможности</span>
+      <h2>Одна программа вместо связки плагинов</h2>
+      <p class="sub">Для стримов, уроков, совещаний, подкастов и мероприятий: включили — и громкость держится сама, без ручного подкручивания.</p>
+      <div class="grid"><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Голос как в студии</h3><p>Фильтры, шумоподавление RNNoise, эквалайзер, гейт, де-эссер, компрессор и автоуровень — по порядку, с подсказкой у каждого шага.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg></div><h3>Ровная громкость</h3><p>Каждый выход держит цель по LUFS (EBU R128) и не даёт пикам выше потолка: тихое подтягивается, громкое не режет уши.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17V7M9 20V4M14 16V8M19 13v-2"/></svg></div><h3>Музыка и файлы</h3><p>Плеер с выравниванием треков: громкие не оглушают, тихие честно показывают, сколько не хватает до цели. Экспорт в WAV.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 12h8M3 12h2M19 12h2"/><rect x="5" y="8" width="3" height="8" rx="1"/><rect x="16" y="8" width="3" height="8" rx="1"/></svg></div><h3>В OBS, Zoom, Discord</h3><p>Виртуальный кабель VB-CABLE ставится одной кнопкой. Зал, мониторинг, VAC A и VAC B — у каждого своя громкость.</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14l4-4 4 4 8-8"/><path d="M4 20h16"/></svg></div><h3>Авто-баланс</h3><p>Начали говорить — музыка плавно стала тише, замолчали — вернулась. Группы, переходы, кроссфейдер, режим «Мероприятие».</p></div><div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Обновляется сам</h3><p>Новая версия приходит с GitHub, проверяется по SHA-256 и ставится в один клик. Настройки 2.x переносятся сами.</p></div></div>
+    </div>
+  </section>
+  <section id="screens">
+    <div class="wrap">
+      <span class="kicker">Интерфейс</span>
+      <h2>Графит и порядок: 1 → 2 → 3</h2>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0">Пульт</button><button role="tab" aria-selected="false" data-tab="1">Шумоподавление</button><button role="tab" aria-selected="false" data-tab="2">Эквалайзер</button><button role="tab" aria-selected="false" data-tab="3">Плеер</button><button role="tab" aria-selected="false" data-tab="4">Выходы</button><button role="tab" aria-selected="false" data-tab="5">Анализ</button><button role="tab" aria-selected="false" data-tab="6">Сцены и профили</button><button role="tab" aria-selected="false" data-tab="7">Мероприятие</button></div>
+      <div class="screen on"><div class="shot"><img src="img/console.webp" alt="Пульт" width="1440" height="900" loading="lazy"></div><div><h3>Пульт</h3><p>Всё по порядку прохождения звука: 1 — входы, 2 — обработка выбранного источника, 3 — выходы. Сверху — громкость «после обработки» и график за 12 секунд.</p></div></div><div class="screen"><div class="shot"><img src="img/ns.webp" alt="Шумоподавление" width="1440" height="900" loading="lazy"></div><div><h3>Шумоподавление</h3><p>Режим «авто» сам решает, сколько давить: на чистом микрофоне голос не трогается, при вентиляторе или улице — полная сила. Видно шум на входе и силу сейчас.</p></div></div><div class="screen"><div class="shot"><img src="img/eq.webp" alt="Эквалайзер" width="1440" height="900" loading="lazy"></div><div><h3>Эквалайзер</h3><p>8 полос с живым спектром. Кривая, полосы и быстрые профили: речь, подкаст, совещание.</p></div></div><div class="screen"><div class="shot"><img src="img/player.webp" alt="Плеер" width="1440" height="900" loading="lazy"></div><div><h3>Плеер</h3><p>Плейлист с анализом громкости каждого трека, цель по LUFS, повтор, переходы и экспорт выровненного файла.</p></div></div><div class="screen"><div class="shot"><img src="img/output.webp" alt="Выходы" width="1440" height="900" loading="lazy"></div><div><h3>Выходы</h3><p>Для каждого выхода — устройство, цель громкости, автоуровень и лимитер истинных пиков с автовосстановлением.</p></div></div><div class="screen"><div class="shot"><img src="img/analyzer.webp" alt="Анализ" width="1440" height="900" loading="lazy"></div><div><h3>Анализ</h3><p>Спектр, интегральная громкость, диапазон LRA, пики и стереокартина по любому источнику или выходу.</p></div></div><div class="screen"><div class="shot"><img src="img/scenes.webp" alt="Сцены и профили" width="1440" height="900" loading="lazy"></div><div><h3>Сцены и профили</h3><p>Сохраните всю настройку как сцену и переключайтесь одной кнопкой. Файлы .eqbr открываются двойным щелчком.</p></div></div><div class="screen"><div class="shot"><img src="img/event.webp" alt="Мероприятие" width="1440" height="900" loading="lazy"></div><div><h3>Мероприятие</h3><p>Крупный режим для ведущего: только нужные источники, большие кнопки и индикаторы, «Тишина» в один клик.</p></div></div>
+    </div>
+  </section>
+  <section id="how">
+    <div class="wrap">
+      <span class="kicker">Как начать</span>
+      <h2>Три шага до ровного звука</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Установите</h3><p>Запустите <code>Equilibra_Setup.exe</code>. Права администратора не нужны, WebView2 поставится сам.</p></div>
+        <div class="step reveal"><h3>Добавьте входы</h3><p>Микрофон, звук Windows или файлы — кнопка «Добавить» в колонке 1. Выберите профиль: речь, стрим, совещание.</p></div>
+        <div class="step reveal"><h3>Выберите выходы</h3><p>Колонки — «Зал», наушники — «Мониторинг», OBS и Zoom — «VAC A». Громкость держится сама.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="v3">
+    <div class="wrap">
+      <span class="kicker">Что нового в 3.0</span>
+      <h2>Переписано на Rust, проверен каждый алгоритм</h2>
+      <p class="sub">Каждый модуль обработки замерен на одинаковых сигналах в старой и новой версии. Где обработка ухудшала звук — исправлено.</p>
+      <table class="cmp"><thead><tr><th></th><th>2.x</th><th>3.0</th></tr></thead><tbody><tr><td>Шумодав на чистом микрофоне</td><td>искажал голос (14 дБ)</td><td>не трогает голос (64 дБ)</td></tr><tr><td>Де-эссер на тихом микрофоне</td><td>шипящие −0,9 дБ — почти не работал</td><td>−2,6 дБ, как на громком</td></tr><tr><td>Голос после громкого всплеска</td><td>2 с тише на 5,2 дБ</td><td>−1,7 дБ</td></tr><tr><td>Бас 30 Гц через лимитер</td><td>искажения 0,70 %</td><td>0,14 %</td></tr><tr><td>Громкость выхода +6 дБ</td><td>перегруз +4,8 dBTP</td><td>−1,2 dBTP (потолок −1)</td></tr><tr><td>Тихая запись к −16 LUFS</td><td>+15 дБ, лимитер давит 13,5 дБ</td><td>+5 дБ без сплющивания, недобор показан</td></tr><tr><td>Установщик</td><td>≈ 90 МБ (Electron)</td><td>4,6 МБ (Rust, Tauri 2)</td></tr></tbody></table>
+      <p class="small" style="margin-top:14px">Гейт проверен — проблем нет, не менялся. Полный разбор с методикой — docs/AUDIT-3.0.md в исходном коде.</p>
+    </div>
+  </section>
+  <section id="download">
+    <div class="wrap">
+      <span class="kicker">Загрузка</span>
+      <h2>Скачать бесплатно</h2>
+      <p class="sub">Версия 3.0.0 от 2 января 2027. Без регистрации, рекламы и облака.</p>
+      <div class="dl">
+        <div class="card reveal"><div class="name"><img src="img/icon.svg" alt="">Установщик</div><p>Ставится в профиль пользователя, удаляет старую 2.x, настройки сохраняются. Внутри — пакет VB-CABLE.</p><p class="hash">SHA-256: 51637a505353c184a28456b50922f6756f42ab200c806a8841c16f5cc858de39</p><a class="btn main" href="download/Equilibra_Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Equilibra_Setup.exe · 4,6 МБ</a></div>
+        <div class="card reveal"><div class="name"><img src="img/icon.svg" alt="">Портативная</div><p>Без установки: распакуйте и запустите <code>Equilibra.exe</code>. Обновляется на месте.</p><p class="hash">SHA-256: 2e2ef000de0529dcdfed5834338e2394af053d559185bbb95020b39c377f05c7</p><a class="btn main" href="download/Equilibra_Portable.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Equilibra_Portable.zip · 6,4 МБ</a></div>
+        <div class="card reveal"><div class="name"><span class="sq">&lt;/&gt;</span>Исходный код</div><p>Rust (Tauri 2, cpal, RNNoise), интерфейс на JS, NSIS. Тесты обработки, аудит алгоритмов и кросс-сборка из Linux.</p><a class="btn ghost" href="download/Equilibra-3.0.0-source.zip" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="m24 12-5.66 5.66-1.41-1.42L21.17 12l-4.24-4.24 1.41-1.42L24 12zM2.83 12l4.24 4.24-1.41 1.42L0 12l5.66-5.66 1.41 1.42L2.83 12zm6.96 9H7.66l6.55-18h2.13L9.79 21z"/></svg>Исходный код</a></div>
+      </div>
+      <div class="req"><span>Windows 10 / 11, 64 бита</span><span>WebView2 (есть в Windows 11, ставится сам)</span><span>Любая звуковая карта, USB-микрофон</span><span>Русский интерфейс</span></div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <span class="kicker">Вопросы</span>
+      <h2>Частые вопросы</h2>
+      <div class="faq"><details name="faq"><summary>Нужен ли виртуальный кабель?</summary><p>Только чтобы отправить обработанный звук в OBS, Zoom, Discord или запись. Пакет VB-CABLE уже лежит рядом с программой — кнопка «Установить» в настройках выхода VAC. Для колонок и наушников кабель не нужен.</p></details><details name="faq"><summary>Какая задержка?</summary><p>Около 20–40 мс в зависимости от режима: «Минимальная задержка», «Сбалансированный» или «Стабильный». Шумоподавление добавляет 20 мс, лимитер — 5 мс. Точная цифра — внизу окна.</p></details><details name="faq"><summary>Слышно ли обработку в играх и браузере?</summary><p>Equilibra берёт звук Windows через захват «что слышно» и выводит на выбранное устройство. Чтобы не слышать звук дважды, выберите в Windows выходом виртуальный кабель, а в Equilibra — ваши колонки.</p></details><details name="faq"><summary>Сохранятся ли настройки версии 2.x?</summary><p>Да. Настройки, пресеты и плейлисты лежат в %APPDATA%\Equilibra и переносятся автоматически. Установщик сам удаляет старую версию 2.x.</p></details><details name="faq"><summary>Как работают обновления?</summary><p>Через 20 секунд после запуска программа проверяет update.json на этом сайте. Если вышла новая версия — в настройках появится «Обновить»: файл скачивается, сверяется по SHA-256 и ставится тихо. Портативная версия обновляется на месте.</p></details><details name="faq"><summary>Можно ли без установки?</summary><p>Да — портативная версия: распакуйте архив и запустите Equilibra.exe. Настройки хранятся там же, где у установленной.</p></details></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><b>Equilibra</b> · автор <b>zyrvane</b> · Сделано с помощью Claude AI</div>
+    <div><a href="https://zyrvane.github.io/">Все проекты</a> · <a href="download/Equilibra-3.0.0-source.zip" download>Исходный код</a> · лицензия MIT</div>
+  </div>
+</footer>
+<script>
+  const tabs = document.querySelectorAll('[data-tab]');
+  const screens = document.querySelectorAll('.screen');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', x === t));
+    screens.forEach((s, i) => s.classList.toggle('on', i === +t.dataset.tab));
+  }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
