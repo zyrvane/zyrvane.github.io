@@ -1,0 +1,12 @@
+/* Лёгкая анимация: плавное появление блоков, отклик кнопок, тень шапки. Только opacity и сдвиг, без размытия и бесконечных циклов */
+.mo-on .mo { opacity: 0; translate: 0 18px; transition: opacity .65s cubic-bezier(.2,.7,.2,1) var(--mo-d, 0ms), translate .65s cubic-bezier(.2,.7,.2,1) var(--mo-d, 0ms); }
+.mo-on .mo.mo-hero { translate: 0 12px; }
+.mo-on .mo.mo-in { opacity: 1; translate: none; }
+@keyframes mo-press { 50% { scale: .96; } }
+@keyframes mo-fade { from { opacity: 0; translate: 0 6px; } }
+.mo-on :is(.btn, .ibtn, button, .tabs > *):active { animation: mo-press .22s ease-out; }
+.mo-on details[open] > :not(summary) { animation: mo-fade .35s ease-out; }
+.mo-on .screen.on, .mo-on .view .on { animation: mo-fade .4s ease-out; }
+.mo-hdr { transition: box-shadow .3s ease; }
+.mo-hdr.mo-scrolled { box-shadow: 0 10px 28px -16px rgb(0 0 0 / .7); }
+@media (prefers-reduced-motion: reduce) { .mo-on .mo { opacity: 1 !important; translate: none !important; transition: none !important; } .mo-on * { animation: none !important; } }

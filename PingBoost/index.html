@@ -160,6 +160,7 @@ kbd { font: 13px Consolas, "Cascadia Mono", monospace; padding: 3px 8px; border-
 .pulse path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 2.6s var(--ease) infinite; }
 @keyframes draw { 60% { stroke-dashoffset: 0; } to { stroke-dashoffset: -260; } }
 </style>
+<link rel="stylesheet" href="/assets/motion.css?v=1">
 </head>
 <body>
 <header class="top">
@@ -287,5 +288,6 @@ kbd { font: 13px Consolas, "Cascadia Mono", monospace; padding: 3px 8px; border-
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 </script>
+<script src="/assets/motion.js?v=1"></script>
 </body>
 </html>
